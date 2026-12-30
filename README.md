@@ -6,7 +6,7 @@ A version of the [mGBA](https://mgba.io) libretro core that shows Pokémon FireR
 
 *Pokémon Unbound on a 4:3 screen. Left: stock mGBA. Right: this core.*
 
-It is made for 4:3 handhelds such as the Anbernic RG40XXV and RG40XXH, and comes with an installer for MustardOS that puts it next to the stock mGBA core. ROMs are not modified, and no ROMs are included here.
+It is made for 4:3 handhelds such as the Anbernic RG40XXV and RG35XXSP, and comes with an installer for MustardOS that puts it next to the stock mGBA core. ROMs are not modified, and no ROMs are included here.
 
 ## How it works
 
@@ -29,14 +29,14 @@ Known limits:
 - A hack with a changed game code needs the option set to *Force (Any Game)*.
 - Ruby and Sapphire are not detected, and are untested with *Force*.
 
-Testing was done on a PC, with the ARM64 build running under emulation, by comparing the picture with stock mGBA. Reports from real devices are welcome.
+Tested on an Anbernic RG40XXV and RG35XXSP. The picture was also compared with stock mGBA frame by frame on a PC.
 
 ## Install on MustardOS
 
 For MustardOS 2606 (Andromeda) on 64-bit ARM devices.
 
-1. [Build the package](#build).
-2. Copy `mgba-4x3-andromeda.muxupd` to the `ARCHIVE` folder on your SD card.
+1. Download `mgba-4x3-andromeda.muxupd` from the [latest release](https://github.com/JukeboxZulu/mgba-4-3/releases/latest).
+2. Copy it to the `ARCHIVE` folder on your SD card.
 3. On the device, open **Applications > Archive Manager** and install it.
 4. Open the content options of a game or folder, choose **Core**, and pick **mGBA 4:3** under Game Boy Advance.
 
@@ -46,7 +46,7 @@ There are two scripts in the Task Toolkit, under *mGBA 4x3*. *Add* puts the core
 
 ## Other libretro frontends
 
-Build the core and load it like any other. Set the aspect ratio to **Core Provided**, and turn off integer scaling and 3:2 overlays.
+For 64-bit ARM Linux devices, download `mgba_libretro.so` from the [latest release](https://github.com/JukeboxZulu/mgba-4-3/releases/latest). For anything else, [build it](#build). It has the same file name as the stock mGBA core, so keep a backup if you replace that one. Set the aspect ratio to **Core Provided**, and turn off integer scaling and 3:2 overlays.
 
 ## Options
 
