@@ -11,7 +11,23 @@ A version of the [mGBA](https://mgba.io) libretro core that plays Pokémon FireR
 The GBA outputs 240x160 pixels, which is 3:2. A 4:3 picture of the same width is 240x180, so 20 lines are missing.
 
 - **In the overworld**, these games already keep more of the map in video memory than fits on screen, and only hide characters once they are 16 lines past the edge. The GBA just has no scanlines to show it. This core draws 10 extra rows of pixels from the overworld data that already exists.
-- **Battles and menus:** These are static images, so the core fills in averages the color on the edge of the screen and fills in the black space. This
+- **Battles and menus:** These are static images, so the core fills in averages the color on the edge of the screen and fills in the black space.
+
+## Screenshots
+
+Stock mGBA is on the left and this core on the right, at the same moment. From top to bottom: the overworld, the pause menu and a full-screen menu.
+
+### Pokémon Unbound
+
+![Pokémon Unbound: overworld, pause menu and party screen in both cores](doc/4x3/unbound.png)
+
+### Pokémon Odyssey
+
+![Pokémon Odyssey: overworld, pause menu and bag in both cores](doc/4x3/odyssey.png)
+
+### Pokémon Monomyth
+
+![Pokémon Monomyth: overworld, pause menu and party screen in both cores](doc/4x3/monomyth.png)
 
 ## Compatibility
 
@@ -29,7 +45,7 @@ Known limits:
 
 For MustardOS 2606 (Andromeda) on 64-bit ARM devices.
 
-1. Download `mgba-4x3-andromeda.muxupd` from the [latest release](https://github.com/JukeboxZulu/mgba-4-3/releases/latest).
+1. Download `mgba-4x3-andromeda.muxupd` from the [latest release](https://github.com/JukeboxZulu/mgba-4x3/releases/latest).
 2. Copy it to the `ARCHIVE` folder on your SD card.
 3. On the device, open **Applications > Archive Manager** and install it.
 4. Open the content options of a game or folder, choose **Core**, and pick **mGBA 4:3** under Game Boy Advance.
@@ -40,7 +56,7 @@ There are two scripts in the Task Toolkit, under *mGBA 4x3*. *Add* puts the core
 
 ## Other libretro frontends
 
-For 64-bit ARM Linux devices, download `mgba_libretro.so` from the [latest release](https://github.com/JukeboxZulu/mgba-4-3/releases/latest). For anything else, [build it](#build). It has the same file name as the stock mGBA core, so keep a backup if you replace that one. Set the aspect ratio to **Core Provided**, and turn off integer scaling and 3:2 overlays.
+For 64-bit ARM Linux devices, download `mgba_libretro.so` from the [latest release](https://github.com/JukeboxZulu/mgba-4x3/releases/latest). For anything else, [build it](#build). It has the same file name as the stock mGBA core, so keep a backup if you replace that one. Set the aspect ratio to **Core Provided**, and turn off integer scaling and 3:2 overlays.
 
 ## Options
 
@@ -64,6 +80,26 @@ pip install ziglang   # or install Zig yourself
 ./muos/build.sh       # writes dist/mgba-4x3-andromeda.muxupd
 ```
 
+For Android, with the NDK installed (`arm64-v8a`, or `armeabi-v7a` for 32-bit):
+
+```sh
+$ANDROID_NDK_HOME/ndk-build NDK_PROJECT_PATH="$PWD/libretro-build" \
+  APP_ABI=arm64-v8a APP_PLATFORM=android-21 APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true
+```
+
+RetroArch expects the resulting `libretro-build/libs/arm64-v8a/libretro.so` to be named `mgba_libretro_android.so`.
+
+GitHub also builds all of these for every change to the code. The files are listed under *Artifacts* in each run of the [Build workflow](https://github.com/JukeboxZulu/mgba-4x3/actions/workflows/build.yml), and downloading them needs a GitHub account:
+
+| Artifact | For |
+| --- | --- |
+| `mgba-4x3-muos` | MustardOS 2606 (Andromeda) installer |
+| `mgba-4x3-linux-arm64` | 64-bit ARM Linux handhelds and boards |
+| `mgba-4x3-linux-armhf` | 32-bit ARM Linux, with an ARMv7 processor and NEON |
+| `mgba-4x3-linux-x86_64` | 64-bit Linux PCs |
+| `mgba-4x3-android-arm64-v8a` | Android with 64-bit RetroArch (untested) |
+| `mgba-4x3-android-armeabi-v7a` | Android with 32-bit RetroArch (untested) |
+
 ## Source layout
 
 This is the full source of [libretro/mgba](https://github.com/libretro/mgba) with its history, based on commit [`affc86e`](https://github.com/libretro/mgba/commit/affc86e4c07b6e1e8363e0bc1c5ffb813a2e32c9). That's the revision MustardOS Andromeda ships, which keeps save states compatible.
@@ -73,6 +109,7 @@ This is the full source of [libretro/mgba](https://github.com/libretro/mgba) wit
 - `src/gba/core.c`: video size and `GBACoreSetTallVideo`
 - `src/platform/libretro/`: core options
 - `muos/`: MustardOS package and build script
+- `.github/workflows/build.yml`: builds for every platform above
 
 `git diff affc86e -- src include` shows every change to the emulator. The original README is in [README_MGBA.md](README_MGBA.md).
 

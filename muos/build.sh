@@ -9,7 +9,7 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DIST="$ROOT/dist"
 OUT="$DIST/mgba-4x3-andromeda.muxupd"
-TARGET="-target aarch64-linux-gnu.2.28 -mcpu=cortex_a53"
+TARGET="-target aarch64-linux-gnu.2.28 -mcpu=cortex_a53 -s"
 JOBS=$(nproc 2>/dev/null || echo 2)
 
 if command -v zig >/dev/null 2>&1; then
@@ -33,15 +33,8 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 cp -R muos/package/opt "$STAGE/"
 mkdir -p "$STAGE/opt/muos/share/core/4x3"
-# Optional: makes the file about a third smaller
 CORE="$STAGE/opt/muos/share/core/4x3/mgba_libretro.so"
 cp mgba_libretro.so "$CORE"
-for STRIP in aarch64-linux-gnu-strip llvm-strip; do
-	if command -v "$STRIP" >/dev/null 2>&1; then
-		"$STRIP" --strip-unneeded "$CORE"
-		break
-	fi
-done
 chmod 755 "$CORE" "$STAGE/opt/update.sh" "$STAGE/opt/muos/share/task/mGBA 4x3/"*.sh
 
 mkdir -p "$DIST"
