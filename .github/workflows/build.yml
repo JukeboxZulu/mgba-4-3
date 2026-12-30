@@ -89,7 +89,8 @@ jobs:
       - name: Build
         # The runner comes with the NDK. Flexible page sizes are for devices with 16 KB pages.
         run: |
-          "$ANDROID_NDK_LATEST_HOME/ndk-build" -C libretro-build -j"$(nproc)" \
+          "$ANDROID_NDK_LATEST_HOME/ndk-build" -j"$(nproc)" \
+            NDK_PROJECT_PATH="$PWD/libretro-build" \
             APP_ABI=${{ matrix.abi }} APP_PLATFORM=android-21 \
             APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true
           mv libretro-build/libs/${{ matrix.abi }}/libretro.so mgba_libretro_android.so
