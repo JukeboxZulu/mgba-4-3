@@ -12,7 +12,7 @@ It is made for 4:3 handhelds such as the Anbernic RG40XXV and RG35XXSP, and come
 
 The GBA outputs 240x160 pixels, which is 3:2. A 4:3 picture of the same width is 240x180, so 20 lines are missing.
 
-- **In the overworld**, these games already keep more of the map in video memory than fits on screen, and only hide characters once they are 16 lines past the edge. The GBA just has no scanlines to show it. This core draws 10 extra lines on each side from that data.
+- **In the overworld**, these games already keep more of the map in video memory than fits on screen, and only hide characters once they are 16 lines past the edge. The GBA just has no scanlines to show it. This core draws 10 extra lines on each side from that data. Menus that only cover part of the screen keep their size, with the map visible around them.
 - **In battles and menus** there is nothing beyond the 160 lines, so the edge of the background is extended instead. You can have thin black bars there if you prefer.
 
 The original 160 lines stay exactly as stock mGBA draws them. Emulation itself is unchanged.

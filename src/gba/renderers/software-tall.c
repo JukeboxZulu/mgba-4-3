@@ -226,12 +226,22 @@ static enum TallColumn _continueColumn(const struct GBAVideoSoftwareRenderer* re
 	return TALL_COLUMN_IRREGULAR;
 }
 
+static bool _coversHeight(const struct GBAVideoSoftwareRenderer* renderer, const struct GBAVideoSoftwareBackground* bg, int inX) {
+	int i;
+	for (i = 0; i < TALL_ROWS; ++i) {
+		if (_tileIsEmpty(renderer, bg, _mapEntry(renderer, bg, inX, bg->y + i * 8))) {
+			return false;
+		}
+	}
+	return true;
+}
+
 /* BG0 is the UI layer. Off screen it is normally empty, but screen transitions paint it over
  * exactly 160 lines, which would leave strips of map showing. Carry such paint into the margin:
- * the whole line if it covers the full width, otherwise just the columns made of solid tiles, and
+ * the whole line if it covers the full picture, otherwise just the columns made of solid tiles, and
  * those which are part of a panel over the full height, whose pattern is continued.
  * Where the layer does go on off screen, as for windows sliding in, there is nothing to carry.
- * Returns whether the full width is covered. */
+ * Returns whether the full picture is covered. */
 static bool _scanUi(const struct GBAVideoSoftwareRenderer* renderer, int edgeY, struct TallCarry* carry) {
 	const struct GBAVideoSoftwareBackground* bg = &renderer->bg[0];
 	if (!bg->enabled || bg->multipalette) {
@@ -284,6 +294,10 @@ static bool _scanUi(const struct GBAVideoSoftwareRenderer* renderer, int edgeY, 
 			carry->active[((bg->x >> 3) + j) & 0x3F] = true;
 			carry->any = true;
 		}
+	}
+	// A bar along the edge, like some menus, isn't such paint. Leave the map visible beyond it.
+	for (i = 0; covered && i < count; ++i) {
+		covered = _coversHeight(renderer, bg, bg->x + i * 8);
 	}
 	return covered;
 }
