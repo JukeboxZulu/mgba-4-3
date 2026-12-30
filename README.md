@@ -1,35 +1,29 @@
 # mGBA 4:3
 
-A version of the [mGBA](https://mgba.io) libretro core that shows Pokémon FireRed, LeafGreen, Emerald and hacks of them in true 4:3 fullscreen. There's no stretching and no cropping: you see 10 more lines of the game world above and below the usual picture.
+A version of the [mGBA](https://mgba.io) libretro core that plays Pokémon FireRed, LeafGreen, Emerald and rom hacks based on them 4:3 fullscreen without stretching.
 
 ![Left: stock mGBA with black bars. Right: this core, with more of the map visible](doc/4x3/before-after.png)
 
 *Pokémon Unbound on a 4:3 screen. Left: stock mGBA. Right: this core.*
 
-It is made for 4:3 handhelds such as the Anbernic RG40XXV and RG35XXSP, and comes with an installer for MustardOS that puts it next to the stock mGBA core. ROMs are not modified, and no ROMs are included here.
-
 ## How it works
 
 The GBA outputs 240x160 pixels, which is 3:2. A 4:3 picture of the same width is 240x180, so 20 lines are missing.
 
-- **In the overworld**, these games already keep more of the map in video memory than fits on screen, and only hide characters once they are 16 lines past the edge. The GBA just has no scanlines to show it. This core draws 10 extra lines on each side from that data.
-- **In battles and menus** there is nothing beyond the 160 lines, so the edge of the background is extended instead. You can have thin black bars there if you prefer.
-
-The original 160 lines stay exactly as stock mGBA draws them. Emulation itself is unchanged.
+- **In the overworld**, these games already keep more of the map in video memory than fits on screen, and only hide characters once they are 16 lines past the edge. The GBA just has no scanlines to show it. This core draws 10 extra rows of pixels from the overworld data that already exists.
+- **Battles and menus:** These are static images, so the core fills in averages the color on the edge of the screen and fills in the black space. This
 
 ## Compatibility
 
-It turns on by itself for any game with the game code of FireRed, LeafGreen or Emerald, which hacks almost always keep. Hacks don't need to be supported one by one. All other games keep their normal 240x160 picture.
+It turns on by itself for any game with the game code of FireRed, LeafGreen or Emerald, which covers most GBA romhacks. Hacks should work out of the box, but there are many out there so it's possible there are some outliers. All other games work exactly as mGBA normally would.
 
-Tested with Emerald, Amethyst, Heart & Soul, Lazarus, Liquid Crystal, Modern Emerald, Monomyth, Odyssey, Soulgold and Unbound.
+Tested with FireRed, Emerald, Amethyst, Heart & Soul, Lazarus, Liquid Crystal, Modern Emerald, Monomyth, Odyssey, Soulgold, and Unbound.
 
 Known limits:
 
 - A hack that rearranges the map's background layers gets extended edges in the overworld instead of more map.
 - A hack with a changed game code needs the option set to *Force (Any Game)*.
-- Ruby and Sapphire are not detected, and are untested with *Force*.
 
-Tested on an Anbernic RG40XXV and RG35XXSP. The picture was also compared with stock mGBA frame by frame on a PC.
 
 ## Install on MustardOS
 
