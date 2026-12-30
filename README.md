@@ -17,6 +17,22 @@ The GBA outputs 240x160 pixels, which is 3:2. A 4:3 picture of the same width is
 
 The original 160 lines stay exactly as stock mGBA draws them. Emulation itself is unchanged.
 
+## Screenshots
+
+Stock mGBA is on the left and this core on the right, at the same moment. From top to bottom: the overworld, the pause menu and a full-screen menu.
+
+### Pokémon Unbound
+
+![Pokémon Unbound: overworld, pause menu and party screen in both cores](doc/4x3/unbound.png)
+
+### Pokémon Odyssey
+
+![Pokémon Odyssey: overworld, pause menu and bag in both cores](doc/4x3/odyssey.png)
+
+### Pokémon Monomyth
+
+![Pokémon Monomyth: overworld, pause menu and party screen in both cores](doc/4x3/monomyth.png)
+
 ## Compatibility
 
 It turns on by itself for any game with the game code of FireRed, LeafGreen or Emerald, which hacks almost always keep. Hacks don't need to be supported one by one. All other games keep their normal 240x160 picture.
