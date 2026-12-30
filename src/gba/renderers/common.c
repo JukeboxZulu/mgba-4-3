@@ -8,6 +8,12 @@
 #include <mgba/gba/interface.h>
 
 int GBAVideoRendererCleanOAM(struct GBAObj* oam, struct GBAVideoRendererSprite* sprites, int offsetY) {
+	return GBAVideoRendererCleanOAMTall(oam, sprites, offsetY, 0);
+}
+
+int GBAVideoRendererCleanOAMTall(struct GBAObj* oam, struct GBAVideoRendererSprite* sprites, int offsetY, int margin) {
+	// Sprite Y coordinates wrap at 256, so lines above the screen are the last ones before the wrap
+	int cullEnd = margin ? 257 - margin : VIDEO_VERTICAL_TOTAL_PIXELS;
 	int i;
 	int oamMax = 0;
 	for (i = 0; i < 128; ++i) {
@@ -37,7 +43,7 @@ int GBAVideoRendererCleanOAM(struct GBAObj* oam, struct GBAVideoRendererSprite* 
 					cycles += x >> 1;
 				}
 			}
-			if (GBAObjAttributesAGetY(obj.a) >= GBA_VIDEO_VERTICAL_PIXELS && GBAObjAttributesAGetY(obj.a) + height < VIDEO_VERTICAL_TOTAL_PIXELS) {
+			if (GBAObjAttributesAGetY(obj.a) >= GBA_VIDEO_VERTICAL_PIXELS + margin && GBAObjAttributesAGetY(obj.a) + height < cullEnd) {
 				continue;
 			}
 			if (GBAObjAttributesBGetX(obj.b) >= GBA_VIDEO_HORIZONTAL_PIXELS && GBAObjAttributesBGetX(obj.b) + width < 512) {

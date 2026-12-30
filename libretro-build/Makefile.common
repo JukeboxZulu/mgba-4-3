@@ -102,6 +102,7 @@ SOURCES_C :=   $(CORE_DIR)/src/arm/arm.c \
 					$(CORE_DIR)/src/gba/renderers/common.c \
 					$(CORE_DIR)/src/gba/renderers/software-mode0.c \
 					$(CORE_DIR)/src/gba/renderers/software-obj.c \
+					$(CORE_DIR)/src/gba/renderers/software-tall.c \
 					$(CORE_DIR)/src/gba/renderers/software-bg.c \
 					$(CORE_DIR)/src/gba/renderers/video-software.c \
 					$(CORE_DIR)/src/gba/savedata.c \

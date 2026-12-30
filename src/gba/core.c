@@ -497,24 +497,42 @@ static void _GBACoreSetOverride(struct mCore* core, const void* override) {
 }
 
 static void _GBACoreBaseVideoSize(const struct mCore* core, unsigned* width, unsigned* height) {
-	UNUSED(core);
+	const struct GBACore* gbacore = (const struct GBACore*) core;
 	*width = GBA_VIDEO_HORIZONTAL_PIXELS;
-	*height = GBA_VIDEO_VERTICAL_PIXELS;
+	*height = GBA_VIDEO_VERTICAL_PIXELS + 2 * gbacore->renderer.tallMargin;
+}
+
+bool GBACoreSetTallVideo(struct mCore* core, enum GBATallVideoMode mode, bool blackFill) {
+	struct GBACore* gbacore = (struct GBACore*) core;
+	struct GBA* gba = core->board;
+	struct GBAVideoSoftwareRenderer* renderer = &gbacore->renderer;
+	enum GBAVideoTallGame game = GBAVideoTallIdentify(gba->memory.rom, gba->memory.romSize);
+	bool enable = mode == GBA_TALL_VIDEO_FORCE || (mode == GBA_TALL_VIDEO_AUTO && game != GBA_VIDEO_TALL_GAME_OTHER);
+	int margin = enable ? GBA_VIDEO_TALL_MARGIN : 0;
+	if (renderer->outputBuffer) {
+		renderer->outputBuffer += (margin - renderer->tallMargin) * renderer->outputBufferStride;
+	}
+	bool changed = margin != renderer->tallMargin;
+	renderer->tallMargin = margin;
+	renderer->tallIwram = game == GBA_VIDEO_TALL_GAME_FIRERED ? gba->memory.iwram : NULL;
+	renderer->tallFill = blackFill ? GBA_VIDEO_TALL_BLACK : GBA_VIDEO_TALL_EXTEND;
+	renderer->tallInField = false;
+	renderer->oamDirty = true;
+	memset(renderer->scanlineDirty, 0xFFFFFFFF, sizeof(renderer->scanlineDirty));
+	return changed;
 }
 
 static void _GBACoreCurrentVideoSize(const struct mCore* core, unsigned* width, unsigned* height) {
 	int scale = 1;
-#ifdef BUILD_GLES3
 	const struct GBACore* gbacore = (const struct GBACore*) core;
+#ifdef BUILD_GLES3
 	if (gbacore->glRenderer.outputTex != (unsigned) -1) {
 		scale = gbacore->glRenderer.scale;
 	}
-#else
-	UNUSED(core);
 #endif
 
 	*width = GBA_VIDEO_HORIZONTAL_PIXELS * scale;
-	*height = GBA_VIDEO_VERTICAL_PIXELS * scale;
+	*height = (GBA_VIDEO_VERTICAL_PIXELS + 2 * gbacore->renderer.tallMargin) * scale;
 }
 
 static unsigned _GBACoreVideoScale(const struct mCore* core) {
@@ -537,7 +555,7 @@ static size_t _GBACoreScreenRegions(const struct mCore* core, const struct mCore
 
 static void _GBACoreSetVideoBuffer(struct mCore* core, mColor* buffer, size_t stride) {
 	struct GBACore* gbacore = (struct GBACore*) core;
-	gbacore->renderer.outputBuffer = buffer;
+	gbacore->renderer.outputBuffer = buffer ? buffer + gbacore->renderer.tallMargin * stride : NULL;
 	gbacore->renderer.outputBufferStride = stride;
 	memset(gbacore->renderer.scanlineDirty, 0xFFFFFFFF, sizeof(gbacore->renderer.scanlineDirty));
 }

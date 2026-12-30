@@ -22,6 +22,7 @@
 #endif
 #ifdef M_CORE_GBA
 #include <mgba/gba/core.h>
+#include <mgba/internal/gba/renderers/video-software.h>
 #include <mgba/gba/interface.h>
 #include <mgba/internal/gba/gba.h>
 #endif
@@ -1267,6 +1268,30 @@ static void _reloadSettings(void) {
 	mCoreLoadConfig(core);
 }
 
+#ifdef M_CORE_GBA
+static bool _loadTallVideoSettings(void) {
+	if (core->platform(core) != mPLATFORM_GBA) {
+		return false;
+	}
+	enum GBATallVideoMode mode = GBA_TALL_VIDEO_AUTO;
+	bool blackFill = false;
+	struct retro_variable var = { .key = "mgba_tall_video", .value = 0 };
+	if (environCallback(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value) {
+		if (strcmp(var.value, "OFF") == 0) {
+			mode = GBA_TALL_VIDEO_OFF;
+		} else if (strcmp(var.value, "force") == 0) {
+			mode = GBA_TALL_VIDEO_FORCE;
+		}
+	}
+	var.key = "mgba_tall_video_fill";
+	var.value = 0;
+	if (environCallback(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value) {
+		blackFill = strcmp(var.value, "black") == 0;
+	}
+	return GBACoreSetTallVideo(core, mode, blackFill);
+}
+#endif
+
 static void _doDeferredSetup(void) {
 	// Libretro API doesn't let you know when it's done copying data into the save buffers.
 	// On the off-hand chance that a core actually expects its buffers to be populated when
@@ -1359,6 +1384,12 @@ void retro_get_system_av_info(struct retro_system_av_info* info) {
 	info->geometry.base_height = height;
 
 	core->baseVideoSize(core, &width, &height);
+#ifdef M_CORE_GBA
+	if (core->platform(core) == mPLATFORM_GBA) {
+		// Can be switched on at any time
+		height = GBA_VIDEO_TALL_VERTICAL_PIXELS;
+	}
+#endif
 	info->geometry.max_width = width;
 	info->geometry.max_height = height;
 
@@ -1570,6 +1601,14 @@ void retro_run(void) {
 
 		_loadFrameskipSettings(NULL);
 		_loadAudioLowPassFilterSettings();
+
+#ifdef M_CORE_GBA
+		if (_loadTallVideoSettings()) {
+			struct retro_system_av_info info;
+			retro_get_system_av_info(&info);
+			environCallback(RETRO_ENVIRONMENT_SET_GEOMETRY, &info.geometry);
+		}
+#endif
 
 #if defined(COLOR_16_BIT) && defined(COLOR_5_6_5)
 		_loadPostProcessingSettings();
@@ -2082,6 +2121,9 @@ bool retro_load_game(const struct retro_game_info* game) {
 
 	_reloadSettings();
 	core->loadROM(core, rom);
+#ifdef M_CORE_GBA
+	_loadTallVideoSettings();
+#endif
 	deferredSetup = true;
 
 	const char* sysDir = 0;

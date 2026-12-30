@@ -488,9 +488,14 @@ void GBAVideoSoftwareRendererDrawBackgroundMode0(struct GBAVideoSoftwareRenderer
 	int length = renderer->end - renderer->start;
 	if (background->mosaic) {
 		int mosaicV = GBAMosaicControlGetBgV(renderer->mosaic) + 1;
-		y -= y % mosaicV;
+		int mosaicY = y % mosaicV;
+		y -= mosaicY < 0 ? mosaicY + mosaicV : mosaicY;
 	}
 	int inY = y + background->y - background->offsetY;
+	if (inY < 0) {
+		// Lines above the screen; maps are at most 512 lines tall, and a negative row would alias yCache's -1
+		inY += 512;
+	}
 	uint16_t mapData;
 
 	unsigned yBase = inY & 0xF8;

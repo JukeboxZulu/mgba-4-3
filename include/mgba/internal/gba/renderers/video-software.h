@@ -79,11 +79,41 @@ struct Window {
 	struct WindowControl control;
 };
 
+// Extended ("tall") output: extra scanlines above and below the 160 real ones.
+// 240x160 plus 10 lines on each side is 240x180, i.e. exactly 4:3.
+#define GBA_VIDEO_TALL_MARGIN 10
+#define GBA_VIDEO_TALL_VERTICAL_PIXELS (GBA_VIDEO_VERTICAL_PIXELS + 2 * GBA_VIDEO_TALL_MARGIN)
+
+enum GBAVideoTallFill {
+	// Not in the overworld: continue the outermost background line outwards
+	GBA_VIDEO_TALL_EXTEND = 0,
+	// Not in the overworld: plain black
+	GBA_VIDEO_TALL_BLACK = 1,
+};
+
+enum GBAVideoTallGame {
+	GBA_VIDEO_TALL_GAME_OTHER = 0,
+	// Built on Pokemon FireRed, LeafGreen or Emerald
+	GBA_VIDEO_TALL_GAME_COMPATIBLE,
+	// FireRed v1.0 or a binary hack of it, whose state can be read from known addresses
+	GBA_VIDEO_TALL_GAME_FIRERED,
+};
+
+enum GBAVideoTallGame GBAVideoTallIdentify(const void* rom, size_t romSize);
+
 struct GBAVideoSoftwareRenderer {
 	struct GBAVideoRenderer d;
 
 	mColor* outputBuffer;
 	int outputBufferStride;
+
+	// Extended output; outputBuffer always points at the first *real* scanline,
+	// so margin lines live at negative rows and at rows 160 and up
+	int tallMargin;
+	enum GBAVideoTallFill tallFill;
+	// Set only for GBA_VIDEO_TALL_GAME_FIRERED
+	const uint32_t* tallIwram;
+	bool tallInField;
 
 	uint32_t* temporaryBuffer;
 

@@ -16,6 +16,7 @@
 #endif
 
 #define ENABLED_MAX 4
+#define DIRTY_SCANLINE(R, Y) R->scanlineDirty[Y >> 5] |= (1U << (Y & 0x1F))
 
 void GBAVideoSoftwareRendererDrawBackgroundMode0(struct GBAVideoSoftwareRenderer* renderer,
                                                  struct GBAVideoSoftwareBackground* background, int y);
@@ -30,6 +31,14 @@ void GBAVideoSoftwareRendererDrawBackgroundMode5(struct GBAVideoSoftwareRenderer
 
 int GBAVideoSoftwareRendererPreprocessSprite(struct GBAVideoSoftwareRenderer* renderer, struct GBAObj* sprite, int index, int y);
 void GBAVideoSoftwareRendererPostprocessSprite(struct GBAVideoSoftwareRenderer* renderer, unsigned priority);
+
+// Compose line y, which may be outside of the screen, and convert it for output
+void GBAVideoSoftwareRendererDrawLayers(struct GBAVideoSoftwareRenderer* renderer, int y);
+void GBAVideoSoftwareRendererOutputRow(struct GBAVideoSoftwareRenderer* renderer, mColor* row);
+
+// To be called before drawing line 0 and after drawing every line, respectively
+void GBAVideoSoftwareRendererTallUpdateMode(struct GBAVideoSoftwareRenderer* renderer);
+void GBAVideoSoftwareRendererTallDrawMargin(struct GBAVideoSoftwareRenderer* renderer, int y);
 
 static inline unsigned _brighten(unsigned color, int y);
 static inline unsigned _darken(unsigned color, int y);
