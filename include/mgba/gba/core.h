@@ -15,7 +15,7 @@ struct mCore* GBACoreCreate(void);
 
 enum GBATallVideoMode {
 	GBA_TALL_VIDEO_OFF = 0,
-	// Only for Pokemon FireRed, LeafGreen, Emerald and games built on them
+	// Only for Pokemon Ruby, Sapphire, FireRed, LeafGreen, Emerald and games built on them
 	GBA_TALL_VIDEO_AUTO,
 	GBA_TALL_VIDEO_FORCE,
 };

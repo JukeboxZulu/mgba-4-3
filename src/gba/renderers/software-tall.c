@@ -8,7 +8,7 @@
 #include <mgba/internal/arm/macros.h>
 #include <mgba/internal/gba/memory.h>
 
-/* 240x180 output for games built on Pokemon FireRed, LeafGreen and Emerald
+/* 240x180 output for games built on Pokemon Ruby, Sapphire, FireRed, LeafGreen and Emerald
  *
  * The overworld engine of these games keeps a 256x256 ring buffer of map on BG1-3. It redraws at
  * least 15 rows of 16 lines, from 40 lines above the screen to 200 lines below its top, less up to
@@ -65,9 +65,13 @@ enum GBAVideoTallGame GBAVideoTallIdentify(const void* rom, size_t romSize) {
 	if (memcmp(code, "BPRE", 4) == 0 && bytes[ROM_REVISION] == 0 && _hasFireRedCode(bytes, romSize)) {
 		return GBA_VIDEO_TALL_GAME_FIRERED;
 	}
-	// FireRed, LeafGreen, Emerald
-	if (memcmp(code, "BPR", 3) == 0 || memcmp(code, "BPG", 3) == 0 || memcmp(code, "BPE", 3) == 0) {
-		return GBA_VIDEO_TALL_GAME_COMPATIBLE;
+	// Ruby, Sapphire, FireRed, LeafGreen, Emerald
+	static const char codes[][4] = { "AXV", "AXP", "BPR", "BPG", "BPE" };
+	size_t i;
+	for (i = 0; i < sizeof(codes) / sizeof(*codes); ++i) {
+		if (memcmp(code, codes[i], 3) == 0) {
+			return GBA_VIDEO_TALL_GAME_COMPATIBLE;
+		}
 	}
 	return GBA_VIDEO_TALL_GAME_OTHER;
 }

@@ -93,7 +93,7 @@ enum GBAVideoTallFill {
 
 enum GBAVideoTallGame {
 	GBA_VIDEO_TALL_GAME_OTHER = 0,
-	// Built on Pokemon FireRed, LeafGreen or Emerald
+	// Built on Pokemon Ruby, Sapphire, FireRed, LeafGreen or Emerald
 	GBA_VIDEO_TALL_GAME_COMPATIBLE,
 	// FireRed v1.0 or a binary hack of it, whose state can be read from known addresses
 	GBA_VIDEO_TALL_GAME_FIRERED,

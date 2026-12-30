@@ -324,7 +324,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
       "mgba_tall_video",
       "4:3 Fullscreen for Pokemon Games",
       NULL,
-      "Render 240x180 instead of 240x160 by showing 10 more lines of the actual game world above and below the screen, without stretching. 'Auto' applies to FireRed, LeafGreen, Emerald and hacks of them; every other game is left alone. Set the aspect ratio to 'Core Provided'.",
+      "Render 240x180 instead of 240x160 by showing 10 more lines of the actual game world above and below the screen, without stretching. 'Auto' applies to Ruby, Sapphire, FireRed, LeafGreen, Emerald and hacks of them; every other game is left alone. Set the aspect ratio to 'Core Provided'.",
       NULL,
       "video",
       {

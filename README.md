@@ -1,6 +1,6 @@
 # mGBA 4:3
 
-A version of the [mGBA](https://mgba.io) libretro core that plays Pokémon FireRed, LeafGreen, Emerald and rom hacks based on them 4:3 fullscreen without stretching.
+A version of the [mGBA](https://mgba.io) libretro core that plays Pokémon Ruby, Sapphire, FireRed, LeafGreen, Emerald and rom hacks based on them 4:3 fullscreen without stretching.
 
 ![Left: stock mGBA with black bars. Right: this core, with more of the map visible](doc/4x3/before-after.png)
 
@@ -17,6 +17,10 @@ The GBA outputs 240x160 pixels, which is 3:2. A 4:3 picture of the same width is
 
 Stock mGBA is on the left and this core on the right, at the same moment. From top to bottom: the overworld, the pause menu and a full-screen menu.
 
+### Pokémon FireRed
+
+![Pokémon FireRed: overworld, pause menu and bag in both cores](doc/4x3/firered.png)
+
 ### Pokémon Unbound
 
 ![Pokémon Unbound: overworld, pause menu and party screen in both cores](doc/4x3/unbound.png)
@@ -31,9 +35,9 @@ Stock mGBA is on the left and this core on the right, at the same moment. From t
 
 ## Compatibility
 
-It turns on by itself for any game with the game code of FireRed, LeafGreen or Emerald, which covers most GBA romhacks. Hacks should work out of the box, but there are many out there so it's possible there are some outliers. All other games work exactly as mGBA normally would.
+It turns on by itself for any game with the game code of Ruby, Sapphire, FireRed, LeafGreen or Emerald, which covers most GBA romhacks. Hacks should work out of the box, but there are many out there so it's possible there are some outliers. All other games work exactly as mGBA normally would.
 
-Tested with FireRed, Emerald, Amethyst, Heart & Soul, Lazarus, Liquid Crystal, Modern Emerald, Monomyth, Odyssey, Soulgold, and Unbound.
+Tested with Ruby, FireRed, Emerald, Amethyst, Heart & Soul, Lazarus, Liquid Crystal, Modern Emerald, Monomyth, Odyssey, Soulgold, and Unbound.
 
 Known limits:
 
